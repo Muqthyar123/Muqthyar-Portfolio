@@ -1,0 +1,35 @@
+:root {
+  /* Mandatory 6-color design system palette */
+  --palette-text-primary: #CBD5E1;
+  --palette-accent-primary: #3898FF;
+  --palette-accent-secondary: #FFA116;
+  --palette-bg-secondary: #334155;
+  --palette-text-secondary: #CCD6E2;
+  --palette-bg-primary: #1E293B;
+
+  /* Transparent variations from the exact palette */
+  --palette-accent-primary-10: rgba(56, 152, 255, 0.1);
+  --palette-accent-primary-20: rgba(56, 152, 255, 0.2);
+  --palette-accent-primary-40: rgba(56, 152, 255, 0.4);
+  --palette-accent-secondary-10: rgba(255, 161, 22, 0.1);
+  --palette-accent-secondary-30: rgba(255, 161, 22, 0.3);
+  --palette-bg-primary-80: rgba(30, 41, 59, 0.8);
+  --palette-bg-secondary-60: rgba(51, 65, 85, 0.6);
+  --palette-text-primary-15: rgba(203, 213, 225, 0.15);
+  --palette-text-secondary-25: rgba(204, 214, 226, 0.25);
+
+  /* Theme surface tokens preserving reference black/white dark & light behavior */
+  --surface-page: #000000;
+  --surface-elevated: #1E293B;
+  --surface-subtle: #334155;
+  --text-main: #CBD5E1;
+  --text-muted: #CCD6E2;
+}
+
+html.light {
+  --surface-page: #ffffff;
+  --surface-elevated: #f8fafc;
+  --surface-subtle: #e2e8f0;
+  --text-main: #1E293B;
+  --text-muted: #334155;
+}
