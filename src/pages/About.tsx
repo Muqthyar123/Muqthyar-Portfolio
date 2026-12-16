@@ -191,7 +191,7 @@ export default function About() {
               }`}
             >
               <img
-                src={`${base}assets/meera_muqthyar.png`}
+                src={`${base}assets/meera-muqthyar-style-image.png`}
                 alt={PROFILE.name}
                 className="w-full h-72 object-cover object-top rounded-xl mb-4"
               />

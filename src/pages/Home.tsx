@@ -46,7 +46,7 @@ export default function Home() {
   useEffect(() => {
     if (!showWelcome) return;
     hasPlayedWelcome = true;
-    const timer = setTimeout(() => setShowWelcome(false), 1000);
+    const timer = setTimeout(() => setShowWelcome(false), 6100);
     return () => clearTimeout(timer);
   }, [showWelcome]);
 
@@ -155,7 +155,19 @@ export default function Home() {
         ))}
       </div>
 
-      <AnimatePresence>{showWelcome && <WelcomeScreen />}</AnimatePresence>
+      <AnimatePresence>
+        {showWelcome && (
+          <WelcomeScreen
+            onComplete={() => setShowWelcome(false)}
+            onContact={() => {
+              setShowWelcome(false);
+              window.setTimeout(() => {
+                handleNavigateSection("contact");
+              }, 350);
+            }}
+          />
+        )}
+      </AnimatePresence>
 
       {/* Top Scroll Progress Line — zero-lag GPU transform expanding symmetrically from center */}
       <motion.div

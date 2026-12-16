@@ -127,7 +127,7 @@ export default function HeroVisual() {
         <div className="flex items-center justify-between gap-2 mb-4">
           <div className="flex items-center gap-2.5">
             <img
-              src={`${base}assets/meera_muqthyar.png`}
+              src={`${base}assets/meera-muqthyar-style-image.png`}
               alt={PROFILE.name}
               className="w-10 h-10 rounded-full object-cover object-top border border-[#3898FF]/50"
             />
