@@ -407,6 +407,7 @@ export const projects: ProjectItem[] = [
     thumbnail: `${base}assets/Portfolio-website-image.png`,
     thumbnailFit: "contain",
     github: "https://github.com/Muqthyar123/Muqthyar-Portfolio",
+    liveUrl: "https://muqthyar-portfolio.vercel.app/",
     detailPath: "/project/personal-portfolio",
     tags: ["React", "TypeScript", "Tailwind CSS", "Three.js", "Framer Motion"],
     problemStatement:
@@ -428,7 +429,7 @@ export const projects: ProjectItem[] = [
     ],
     resultsOutcomes: [
       "Responsive across mobile, tablet, laptop, and desktop viewports with zero horizontal overflow.",
-      "Production-ready Vite build configured for Vercel SPA routing.",
+      "Live deployed at muqthyar-portfolio.vercel.app with Vercel SPA routing.",
     ],
     features: [
       {
