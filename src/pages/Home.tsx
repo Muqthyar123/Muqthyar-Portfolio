@@ -46,7 +46,7 @@ export default function Home() {
   useEffect(() => {
     if (!showWelcome) return;
     hasPlayedWelcome = true;
-    const timer = setTimeout(() => setShowWelcome(false), 6100);
+    const timer = setTimeout(() => setShowWelcome(false), 5800);
     return () => clearTimeout(timer);
   }, [showWelcome]);
 
@@ -314,9 +314,9 @@ export default function Home() {
           </div>
         </div>
 
-        {/* INTERACTIVE 3D HERO CENTERPIECE */}
+        {/* HERO RIGHT VISUAL CENTERPIECE */}
         <div className="relative lg:absolute lg:right-0 lg:top-1/2 lg:-translate-y-1/2 w-full lg:w-[48%] h-auto lg:h-[85%] lg:max-h-[680px] z-20 pointer-events-auto flex items-center justify-center px-6 lg:pr-12 pb-8 lg:pb-0">
-          <HeroVisual />
+          <HeroVisual ready={!showWelcome} />
         </div>
       </section>
 
