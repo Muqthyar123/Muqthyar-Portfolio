@@ -28,11 +28,3 @@ dist-ssr
 
 .vercel
 
-# Certificates, resumes, and images
-*.pdf
-*.png
-*.jpg
-*.jpeg
-*.webp
-*.gif
-public/certificates/
