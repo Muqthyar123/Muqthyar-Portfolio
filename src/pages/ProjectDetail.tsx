@@ -126,7 +126,11 @@ export default function ProjectDetail() {
           <img
             src={project.thumbnail}
             alt={`${project.title} ${project.highlight}`}
-            className="w-full max-h-[480px] object-cover"
+            className={`w-full max-h-[480px] ${
+              project.thumbnailFit === "contain"
+                ? "object-contain bg-black"
+                : "object-cover"
+            }`}
           />
         </motion.div>
       </section>

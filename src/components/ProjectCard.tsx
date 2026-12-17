@@ -9,19 +9,28 @@ interface ProjectCardProps {
 }
 
 export default function ProjectCard({ item, isLight }: ProjectCardProps) {
+  const isContain = item.thumbnailFit === "contain";
   const thumbnailContent = (
     <div
       className={`relative h-48 overflow-hidden cursor-pointer ${
-        isLight ? "bg-[#CCD6E2]/30" : "bg-black"
+        isContain ? "bg-black" : isLight ? "bg-[#CCD6E2]/30" : "bg-black"
       }`}
     >
       <img
         src={item.thumbnail}
         alt={item.title}
         loading="lazy"
-        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+        className={`w-full h-full transition-transform duration-700 ${
+          isContain
+            ? "object-contain object-center px-1.5 pt-1.5 pb-6 group-hover:scale-[1.03]"
+            : "object-cover group-hover:scale-105"
+        }`}
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
+      <div
+        className={`absolute inset-0 bg-gradient-to-t to-transparent ${
+          isContain ? "from-black via-transparent" : "from-black/85 via-black/25"
+        }`}
+      />
       <div className="absolute inset-0 bg-[#3898FF]/0 group-hover:bg-[#3898FF]/5 transition-colors duration-300" />
       <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between gap-2">
         <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#3898FF]">
