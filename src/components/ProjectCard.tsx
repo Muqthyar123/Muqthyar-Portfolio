@@ -12,7 +12,7 @@ export default function ProjectCard({ item, isLight }: ProjectCardProps) {
   const thumbnailContent = (
     <div
       className={`relative h-48 overflow-hidden cursor-pointer ${
-        isLight ? "bg-[#CCD6E2]/30" : "bg-[#1E293B]"
+        isLight ? "bg-[#CCD6E2]/30" : "bg-black"
       }`}
     >
       <img
@@ -39,7 +39,7 @@ export default function ProjectCard({ item, isLight }: ProjectCardProps) {
       className={`group relative rounded-2xl border overflow-hidden transition-all duration-500 hover:-translate-y-2 backdrop-blur-md flex flex-col justify-between h-full ${
         isLight
           ? "border-[#334155]/20 bg-white hover:border-[#3898FF]/50 shadow-md shadow-[#334155]/10 hover:shadow-xl"
-          : "border-[#CBD5E1]/15 bg-[#1E293B]/65 hover:border-[#3898FF]/50 hover:shadow-2xl hover:shadow-[#3898FF]/10"
+          : "border-white/12 bg-[#0a0b0e]/85 hover:border-[#3898FF]/45 hover:shadow-2xl hover:shadow-black/80"
       }`}
     >
       <div>
@@ -71,7 +71,7 @@ export default function ProjectCard({ item, isLight }: ProjectCardProps) {
                 className={`px-2.5 py-0.5 rounded-full text-[10px] font-mono border ${
                   isLight
                     ? "bg-[#CCD6E2]/35 border-[#334155]/20 text-[#1E293B]"
-                    : "bg-[#334155]/60 border-[#CBD5E1]/15 text-[#CBD5E1]"
+                    : "bg-white/[0.06] border-white/12 text-[#CBD5E1]"
                 }`}
               >
                 {tag}
@@ -122,7 +122,7 @@ export default function ProjectCard({ item, isLight }: ProjectCardProps) {
               className={`flex items-center justify-center w-8 h-8 rounded-full border transition-all duration-200 active:scale-95 ${
                 isLight
                   ? "bg-[#CCD6E2]/35 border-[#334155]/25 text-[#1E293B] hover:bg-[#1E293B] hover:text-white"
-                  : "bg-[#334155]/60 border-[#CBD5E1]/20 text-[#CBD5E1] hover:bg-[#CBD5E1] hover:text-[#1E293B]"
+                  : "bg-white/[0.06] border-white/15 text-[#CBD5E1] hover:bg-[#CBD5E1] hover:text-black"
               }`}
             >
               <FaGithub className="w-4 h-4" />

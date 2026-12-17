@@ -7,7 +7,7 @@ import { SiLeetcode } from "react-icons/si";
 import WelcomeScreen from "@/components/WelcomeScreen";
 import Navbar, { type NavSectionId } from "@/components/Navbar";
 import MobileMenu from "@/components/MobileMenu";
-import HeroVisual from "@/components/HeroVisual";
+import AnimatedComputerSetup from "@/components/AnimatedComputerSetup";
 import FrontendDeveloperSection from "@/components/FrontendDeveloperSection";
 import Showcase from "@/components/Showcase";
 import ContactSection from "@/components/ContactSection";
@@ -314,9 +314,9 @@ export default function Home() {
           </div>
         </div>
 
-        {/* HERO RIGHT VISUAL CENTERPIECE */}
+        {/* ANIMATED COMPUTER WORKSTATION CENTERPIECE */}
         <div className="relative lg:absolute lg:right-0 lg:top-1/2 lg:-translate-y-1/2 w-full lg:w-[48%] h-auto lg:h-[85%] lg:max-h-[680px] z-20 pointer-events-auto flex items-center justify-center px-6 lg:pr-12 pb-8 lg:pb-0">
-          <HeroVisual ready={!showWelcome} />
+          <AnimatedComputerSetup />
         </div>
       </section>
 

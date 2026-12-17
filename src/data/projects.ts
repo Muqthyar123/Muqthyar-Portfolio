@@ -312,7 +312,7 @@ export const projects: ProjectItem[] = [
       "End-to-end AI meeting intelligence platform combining a React 18 dashboard, desktop live speech-to-text assistant, and FastAPI + LangGraph reasoning pipeline.",
     tagline:
       "Production-oriented meeting intelligence workspace supporting audio/document ingestion, transcript editing, AI insights, decision logs, and Kanban task execution.",
-    thumbnail: `${base}assets/project_meeting.png`,
+    thumbnail: `${base}assets/AI%20Business%20Assientent.png`,
     github: "https://github.com/Muqthyar123/AI_Business_Meeting_Assistant",
     liveUrl: "https://ai-business-meeting-assistant.vercel.app",
     detailPath: "/project/ai-business-meeting-assistant",
@@ -402,7 +402,7 @@ export const projects: ProjectItem[] = [
       "An interactive developer portfolio featuring a 3D physics lanyard ID card, animated workstation, pull-cord theme lamp, and 3D technology sphere.",
     tagline:
       "Responsive React 19 + TypeScript portfolio combining Framer Motion choreography, Three.js / Rapier physics, and modular project & resume routes.",
-    thumbnail: `${base}assets/project_portfolio.png`,
+    thumbnail: `${base}assets/Portfolio-website-image.png`,
     github: "https://github.com/Muqthyar123/Muqthyar-Portfolio",
     detailPath: "/project/personal-portfolio",
     tags: ["React", "TypeScript", "Tailwind CSS", "Three.js", "Framer Motion"],

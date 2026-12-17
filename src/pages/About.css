@@ -20,8 +20,8 @@
   --about-bg: #000000;
   --about-text: #CBD5E1;
   --about-heading: #ffffff;
-  --about-section-bg: #0b1120;
-  --about-card-bg: #1E293B;
+  --about-section-bg: #050507;
+  --about-card-bg: #0a0b0e;
   --about-muted: #CCD6E2;
 }
 
@@ -33,11 +33,28 @@
   position: relative;
   min-height: 480px;
   padding: 96px 8%;
-  background: linear-gradient(135deg, #0b1120 0%, #1E293B 60%, #334155 100%);
+  background: #0b1120;
+  border-bottom: 1px solid rgba(203, 213, 225, 0.1);
   color: #CBD5E1;
   display: flex;
   align-items: center;
   overflow: hidden;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+.about-page.about-light .about-hero {
+  background: rgba(204, 214, 226, 0.2);
+  border-bottom: 1px solid rgba(51, 65, 85, 0.15);
+  color: #1E293B;
+}
+
+.about-page.about-light .hero-content h1 {
+  color: #1E293B;
+}
+
+.about-page.about-light .hero-content h2,
+.about-page.about-light .hero-description {
+  color: #334155;
 }
 
 .hero-content {

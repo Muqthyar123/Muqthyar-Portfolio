@@ -26,10 +26,10 @@ function CertCard({ item, isLight }: { item: CertificateItem; isLight: boolean }
       className={`group relative rounded-2xl border overflow-hidden transition-all duration-500 hover:-translate-y-2 backdrop-blur-md flex flex-col justify-between ${
         isLight
           ? "border-[#334155]/20 bg-white hover:border-[#3898FF]/50 shadow-md shadow-[#334155]/10 hover:shadow-xl"
-          : "border-[#CBD5E1]/15 bg-[#1E293B]/65 hover:border-[#3898FF]/50 hover:shadow-2xl hover:shadow-[#3898FF]/10"
+          : "border-white/12 bg-[#0a0b0e]/85 hover:border-[#3898FF]/45 hover:shadow-2xl hover:shadow-black/80"
       }`}
     >
-      <div className={`relative h-48 overflow-hidden ${isLight ? "bg-[#CCD6E2]/30" : "bg-[#1E293B]"}`}>
+      <div className={`relative h-48 overflow-hidden ${isLight ? "bg-[#CCD6E2]/30" : "bg-black"}`}>
         <img
           src={item.thumbnail}
           alt={item.title}
@@ -70,7 +70,7 @@ function CertCard({ item, isLight }: { item: CertificateItem; isLight: boolean }
             className={`shrink-0 flex items-center justify-center w-8 h-8 rounded-full border transition-all duration-200 active:scale-95 cursor-pointer ${
               isLight
                 ? "bg-[#CCD6E2]/40 border-[#334155]/30 text-[#1E293B] hover:bg-[#1E293B] hover:text-white"
-                : "bg-[#334155]/60 border-[#CBD5E1]/20 text-[#CBD5E1] hover:bg-[#3898FF] hover:text-[#1E293B]"
+                : "bg-white/[0.06] border-white/15 text-[#CBD5E1] hover:bg-[#3898FF] hover:text-black"
             }`}
           >
             {opening ? <Loader2 className="w-4 h-4 animate-spin" /> : <ExternalLink className="w-4 h-4" />}
@@ -80,7 +80,7 @@ function CertCard({ item, isLight }: { item: CertificateItem; isLight: boolean }
             className={`shrink-0 flex items-center justify-center w-8 h-8 rounded-full border ${
               isLight
                 ? "bg-[#CCD6E2]/25 border-[#334155]/20 text-[#334155]"
-                : "bg-[#334155]/40 border-[#CBD5E1]/15 text-[#CCD6E2]/60"
+                : "bg-white/[0.05] border-white/12 text-[#CCD6E2]/60"
             }`}
             title="Preview card"
           >
@@ -306,7 +306,7 @@ export default function Showcase() {
                 className={`rounded-2xl border p-6 sm:p-7 backdrop-blur-md transition-all duration-300 ${
                   isLight
                     ? "bg-[#CCD6E2]/20 border-[#334155]/20 shadow-sm"
-                    : "bg-[#1E293B]/65 border-[#CBD5E1]/15"
+                    : "bg-[#0a0b0e]/85 border-white/12 shadow-[0_12px_40px_rgba(0,0,0,0.6)]"
                 }`}
               >
                 <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
@@ -609,7 +609,7 @@ export default function Showcase() {
                   className={`inline-flex items-center gap-2 px-6 py-2.5 rounded-full border text-xs uppercase font-bold tracking-wider transition-all duration-200 cursor-pointer active:scale-95 ${
                     isLight
                       ? "border-[#334155]/30 text-[#1E293B] hover:bg-[#CCD6E2]/40"
-                      : "border-[#CBD5E1]/25 text-[#CBD5E1] hover:bg-[#1E293B]"
+                      : "border-white/20 text-[#CBD5E1] hover:bg-white/10"
                   }`}
                 >
                   Download PDF
@@ -666,7 +666,7 @@ export default function Showcase() {
                       className={`group flex items-center gap-3 px-5 py-3 rounded-2xl border transition-all duration-300 cursor-default ${
                         isLight
                           ? "bg-[#CCD6E2]/30 border-[#334155]/20 hover:bg-[#CCD6E2]/55"
-                          : "bg-[#1E293B]/65 border-[#CBD5E1]/10 hover:bg-[#334155]/75"
+                          : "bg-[#0a0b0e]/85 border-white/12 hover:bg-white/[0.08]"
                       }`}
                     >
                       <img
@@ -694,7 +694,7 @@ export default function Showcase() {
                     className={`group flex items-center gap-3 px-5 py-3 rounded-2xl border transition-all duration-300 cursor-default ${
                       isLight
                         ? "bg-[#CCD6E2]/30 border-[#334155]/20 hover:bg-[#CCD6E2]/55"
-                        : "bg-[#1E293B]/65 border-[#CBD5E1]/10 hover:bg-[#334155]/75"
+                        : "bg-[#0a0b0e]/85 border-white/12 hover:bg-white/[0.08]"
                     }`}
                   >
                     <svg className="w-6 h-6 group-hover:scale-110 transition-transform duration-300" viewBox="0 0 100 100" fill="none">
@@ -723,7 +723,7 @@ export default function Showcase() {
                     className={`group flex items-center gap-3 px-5 py-3 rounded-2xl border transition-all duration-300 cursor-default ${
                       isLight
                         ? "bg-[#CCD6E2]/30 border-[#334155]/20 hover:bg-[#CCD6E2]/55"
-                        : "bg-[#1E293B]/65 border-[#CBD5E1]/10 hover:bg-[#334155]/75"
+                        : "bg-[#0a0b0e]/85 border-white/12 hover:bg-white/[0.08]"
                     }`}
                   >
                     <svg className="w-6 h-6 group-hover:scale-110 transition-transform duration-300" viewBox="0 0 24 24" fill="none">
@@ -744,7 +744,7 @@ export default function Showcase() {
                     className={`group flex items-center gap-3 px-5 py-3 rounded-2xl border transition-all duration-300 cursor-default ${
                       isLight
                         ? "bg-[#CCD6E2]/30 border-[#334155]/20 hover:bg-[#CCD6E2]/55"
-                        : "bg-[#1E293B]/65 border-[#CBD5E1]/10 hover:bg-[#334155]/75"
+                        : "bg-[#0a0b0e]/85 border-white/12 hover:bg-white/[0.08]"
                     }`}
                   >
                     <svg className="w-6 h-6 group-hover:scale-110 transition-transform duration-300" viewBox="0 0 100 100">

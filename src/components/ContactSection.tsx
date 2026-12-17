@@ -130,7 +130,7 @@ export default function ContactSection() {
         />
         <div
           className={`absolute bottom-[-220px] right-[-120px] w-[350px] h-[350px] rounded-full blur-[120px] ${
-            isLight ? "bg-[#CCD6E2]/40" : "bg-[#1E293B]/60"
+            isLight ? "bg-[#CCD6E2]/40" : "bg-white/[0.03]"
           }`}
         />
       </div>
@@ -215,7 +215,7 @@ export default function ContactSection() {
                   className={`relative w-12 h-12 sm:w-14 sm:h-14 rounded-2xl border backdrop-blur-xl flex items-center justify-center transition-all duration-300 group-hover:scale-110 group-hover:border-[#FFA116]/60 group-hover:bg-[#FFA116]/10 ${
                     isLight
                       ? "border-[#334155]/20 bg-[#CCD6E2]/30"
-                      : "border-[#CBD5E1]/15 bg-[#1E293B]/65"
+                      : "border-white/12 bg-[#0a0b0e]/85"
                   }`}
                 >
                   <FaEnvelope
@@ -243,7 +243,7 @@ export default function ContactSection() {
                   className={`relative w-12 h-12 sm:w-14 sm:h-14 rounded-2xl border backdrop-blur-xl flex items-center justify-center transition-all duration-300 group-hover:scale-110 group-hover:border-green-500/50 group-hover:bg-green-500/15 group-hover:shadow-[0_0_30px_rgba(34,197,94,0.28)] group-active:border-green-500 group-active:bg-green-500/20 group-focus-visible:border-green-500 group-focus-visible:bg-green-500/15 ${
                     isLight
                       ? "border-[#334155]/20 bg-[#CCD6E2]/30"
-                      : "border-[#CBD5E1]/15 bg-[#1E293B]/65"
+                      : "border-white/12 bg-[#0a0b0e]/85"
                   }`}
                 >
                   <FaWhatsapp
@@ -272,7 +272,7 @@ export default function ContactSection() {
                   className={`relative w-12 h-12 sm:w-14 sm:h-14 rounded-2xl border backdrop-blur-xl flex items-center justify-center transition-all duration-300 group-hover:scale-110 group-hover:border-[#CBD5E1]/60 ${
                     isLight
                       ? "border-[#334155]/20 bg-[#CCD6E2]/30"
-                      : "border-[#CBD5E1]/15 bg-[#1E293B]/65"
+                      : "border-white/12 bg-[#0a0b0e]/85"
                   }`}
                 >
                   <FaGithub
@@ -300,7 +300,7 @@ export default function ContactSection() {
                   className={`relative w-12 h-12 sm:w-14 sm:h-14 rounded-2xl border backdrop-blur-xl flex items-center justify-center transition-all duration-300 group-hover:scale-110 group-hover:border-[#3898FF]/60 group-hover:bg-[#3898FF]/10 ${
                     isLight
                       ? "border-[#334155]/20 bg-[#CCD6E2]/30"
-                      : "border-[#CBD5E1]/15 bg-[#1E293B]/65"
+                      : "border-white/12 bg-[#0a0b0e]/85"
                   }`}
                 >
                   <FaLinkedin
@@ -335,7 +335,7 @@ export default function ContactSection() {
               className={`relative border rounded-[32px] backdrop-blur-xl overflow-hidden group transition-colors duration-500 ${
                 isLight
                   ? "bg-white border-[#334155]/20 shadow-[0_20px_70px_rgba(30,41,59,0.08)]"
-                  : "bg-[#1E293B]/75 border-[#CBD5E1]/15 shadow-[0_20px_80px_rgba(56,152,255,0.08)]"
+                  : "bg-[#0a0b0e]/90 border-white/12 shadow-[0_20px_80px_rgba(0,0,0,0.85)]"
               }`}
             >
               {/* Animated conic border */}
@@ -345,7 +345,7 @@ export default function ContactSection() {
                   style={{
                     background: isLight
                       ? "conic-gradient(from 0deg, transparent, rgba(56,152,255,0.22), transparent 30%)"
-                      : "conic-gradient(from 0deg, transparent, rgba(56,152,255,0.28), transparent 30%)",
+                      : "conic-gradient(from 0deg, transparent, rgba(203,213,225,0.14), transparent 30%)",
                   }}
                 />
               </div>
@@ -358,7 +358,7 @@ export default function ContactSection() {
                   top: position.y - 140,
                   background: isLight
                     ? "radial-gradient(circle, rgba(56,152,255,0.2), transparent 70%)"
-                    : "radial-gradient(circle, rgba(56,152,255,0.28), transparent 70%)",
+                    : "radial-gradient(circle, rgba(203,213,225,0.12), transparent 70%)",
                 }}
               />
 

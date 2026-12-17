@@ -120,7 +120,7 @@ export default function ProjectDetail() {
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
           className={`rounded-2xl overflow-hidden border shadow-2xl ${
-            isLight ? "border-[#334155]/20 bg-[#CCD6E2]/20" : "border-[#CBD5E1]/15 bg-[#1E293B]"
+            isLight ? "border-[#334155]/20 bg-[#CCD6E2]/20" : "border-white/12 bg-[#0a0b0e]"
           }`}
         >
           <img
@@ -147,7 +147,7 @@ export default function ProjectDetail() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           <div
             className={`rounded-2xl border p-6 ${
-              isLight ? "bg-[#CCD6E2]/15 border-[#334155]/20" : "bg-[#1E293B]/65 border-[#CBD5E1]/15"
+              isLight ? "bg-[#CCD6E2]/15 border-[#334155]/20" : "bg-[#0a0b0e]/85 border-white/12"
             }`}
           >
             <h3 className="text-lg font-bold mb-3 text-[#3898FF]">Objectives</h3>
@@ -163,7 +163,7 @@ export default function ProjectDetail() {
 
           <div
             className={`rounded-2xl border p-6 ${
-              isLight ? "bg-[#CCD6E2]/15 border-[#334155]/20" : "bg-[#1E293B]/65 border-[#CBD5E1]/15"
+              isLight ? "bg-[#CCD6E2]/15 border-[#334155]/20" : "bg-[#0a0b0e]/85 border-white/12"
             }`}
           >
             <h3 className="text-lg font-bold mb-3 text-[#FFA116]">System Architecture</h3>
@@ -181,7 +181,7 @@ export default function ProjectDetail() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           <div
             className={`rounded-2xl border p-6 ${
-              isLight ? "bg-[#CCD6E2]/15 border-[#334155]/20" : "bg-[#1E293B]/65 border-[#CBD5E1]/15"
+              isLight ? "bg-[#CCD6E2]/15 border-[#334155]/20" : "bg-[#0a0b0e]/85 border-white/12"
             }`}
           >
             <h3 className="text-lg font-bold mb-3">Implementation</h3>
@@ -194,7 +194,7 @@ export default function ProjectDetail() {
 
           <div
             className={`rounded-2xl border p-6 ${
-              isLight ? "bg-[#CCD6E2]/15 border-[#334155]/20" : "bg-[#1E293B]/65 border-[#CBD5E1]/15"
+              isLight ? "bg-[#CCD6E2]/15 border-[#334155]/20" : "bg-[#0a0b0e]/85 border-white/12"
             }`}
           >
             <h3 className="text-lg font-bold mb-3 text-[#3898FF]">Results &amp; Outcomes</h3>
@@ -210,7 +210,7 @@ export default function ProjectDetail() {
       {/* Key Functionalities */}
       <section
         className={`py-14 px-6 sm:px-10 border-y ${
-          isLight ? "bg-[#CCD6E2]/15 border-[#334155]/15" : "bg-[#0b1120] border-[#CBD5E1]/10"
+          isLight ? "bg-[#CCD6E2]/15 border-[#334155]/15" : "bg-[#050507] border-white/10"
         }`}
       >
         <div className="max-w-5xl mx-auto">
@@ -263,7 +263,7 @@ export default function ProjectDetail() {
               className={`inline-flex items-center gap-3 px-4 py-2.5 rounded-full border transition-all duration-200 hover:-translate-y-0.5 hover:border-[#3898FF] ${
                 isLight
                   ? "bg-white border-[#334155]/20"
-                  : "bg-[#1E293B] border-[#CBD5E1]/15"
+                  : "bg-[#0a0b0e] border-white/12"
               }`}
             >
               <img

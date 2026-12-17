@@ -6,9 +6,15 @@ import { EASE_PREMIUM } from "@/animations/motionVariants";
 
 interface HeroVisualProps {
   ready?: boolean;
+  exploreTarget?: string;
+  showDetails?: boolean;
 }
 
-export default function HeroVisual({ ready = true }: HeroVisualProps) {
+export default function HeroVisual({
+  ready = true,
+  exploreTarget = "about",
+  showDetails = true,
+}: HeroVisualProps) {
   const { isLight } = useTheme();
   const prefersReducedMotion = useReducedMotion();
   const [pointer, setPointer] = useState({ x: 0, y: 0 });
@@ -89,45 +95,47 @@ export default function HeroVisual({ ready = true }: HeroVisualProps) {
               </h2>
 
               {/* Full-Stack Developer & Controls tucked cleanly below POR / OLIO */}
-              <motion.div
-                initial={prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
-                animate={
-                  ready || prefersReducedMotion
-                    ? { opacity: 1, y: 0 }
-                    : { opacity: 0, y: 10 }
-                }
-                transition={{
-                  duration: prefersReducedMotion ? 0 : 1.15,
-                  delay: prefersReducedMotion ? 0 : 0.35,
-                  ease: EASE_PREMIUM,
-                }}
-                className="w-full mt-1.5 sm:mt-2 px-1 sm:px-3 flex items-center justify-between gap-2 relative z-30"
-              >
-                <p className="text-[11px] sm:text-sm md:text-[15px] tracking-tight text-white/90">
-                  <span className="font-bold text-white">Full-Stack</span>{" "}
-                  <span className="font-light italic text-white/80">Developer</span>
-                </p>
+              {showDetails && (
+                <motion.div
+                  initial={prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
+                  animate={
+                    ready || prefersReducedMotion
+                      ? { opacity: 1, y: 0 }
+                      : { opacity: 0, y: 10 }
+                  }
+                  transition={{
+                    duration: prefersReducedMotion ? 0 : 1.15,
+                    delay: prefersReducedMotion ? 0 : 0.35,
+                    ease: EASE_PREMIUM,
+                  }}
+                  className="w-full mt-1.5 sm:mt-2 px-1 sm:px-3 flex items-center justify-between gap-2 relative z-30"
+                >
+                  <p className="text-[11px] sm:text-sm md:text-[15px] tracking-tight text-white/90">
+                    <span className="font-bold text-white">Full-Stack</span>{" "}
+                    <span className="font-light italic text-white/80">Developer</span>
+                  </p>
 
-                <div className="flex items-center gap-2 pointer-events-auto">
-                  <button
-                    type="button"
-                    onClick={() => scrollToTarget("about")}
-                    aria-label="Explore About section"
-                    title="About"
-                    className="w-6 h-6 sm:w-7 sm:h-7 rounded-full border border-white/20 bg-white/[0.05] backdrop-blur-md flex items-center justify-center text-white/80 hover:text-white hover:border-white/40 hover:bg-white/10 transition-all duration-200 cursor-pointer"
-                  >
-                    <ArrowDownLeft className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
-                  </button>
+                  <div className="flex items-center gap-2 pointer-events-auto">
+                    <button
+                      type="button"
+                      onClick={() => scrollToTarget(exploreTarget)}
+                      aria-label="Explore section"
+                      title="Explore"
+                      className="w-6 h-6 sm:w-7 sm:h-7 rounded-full border border-white/20 bg-white/[0.05] backdrop-blur-md flex items-center justify-center text-white/80 hover:text-white hover:border-white/40 hover:bg-white/10 transition-all duration-200 cursor-pointer"
+                    >
+                      <ArrowDownLeft className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+                    </button>
 
-                  <button
-                    type="button"
-                    onClick={() => scrollToTarget("contact")}
-                    className="px-3 py-1 rounded-full border border-white/20 bg-white/[0.05] backdrop-blur-md text-[10px] sm:text-xs italic font-normal tracking-wide text-white/85 hover:text-white hover:border-white/40 hover:bg-white/10 transition-all duration-200 cursor-pointer"
-                  >
-                    Contact
-                  </button>
-                </div>
-              </motion.div>
+                    <button
+                      type="button"
+                      onClick={() => scrollToTarget("contact")}
+                      className="px-3 py-1 rounded-full border border-white/20 bg-white/[0.05] backdrop-blur-md text-[10px] sm:text-xs italic font-normal tracking-wide text-white/85 hover:text-white hover:border-white/40 hover:bg-white/10 transition-all duration-200 cursor-pointer"
+                    >
+                      Contact
+                    </button>
+                  </div>
+                </motion.div>
+              )}
             </div>
           </motion.div>
         </div>

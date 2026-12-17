@@ -187,14 +187,16 @@ export default function About() {
               className={`w-full max-w-[320px] rounded-2xl border p-4 shadow-xl ${
                 isLight
                   ? "bg-white border-[#334155]/20"
-                  : "bg-[#1E293B]/80 border-[#CBD5E1]/15"
+                  : "bg-[#0a0b0e]/90 border-white/12 shadow-[0_20px_60px_rgba(0,0,0,0.85)]"
               }`}
             >
-              <img
-                src={`${base}assets/meera-muqthyar-style-image.png`}
-                alt={PROFILE.name}
-                className="w-full h-72 object-cover object-top rounded-xl mb-4"
-              />
+              <div className="w-full h-72 rounded-xl mb-4 bg-black overflow-hidden flex items-end justify-center">
+                <img
+                  src={`${base}assets/My-image-no-bag.png`}
+                  alt={PROFILE.name}
+                  className="w-full h-full object-contain object-bottom"
+                />
+              </div>
               <div className="text-center space-y-1">
                 <h3
                   className={`font-bold text-lg ${

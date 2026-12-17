@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, lazy, Suspense } from "react";
 import { motion, useInView, AnimatePresence } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import { useTheme } from "@/context/ThemeContext";
+import HeroVisual from "./HeroVisual";
 
 const BandCard = lazy(() => import("./BandCard"));
 
@@ -10,7 +11,7 @@ export default function FrontendDeveloperSection() {
   const ref = useRef<HTMLElement>(null);
   const inView = useInView(ref, { amount: 0.35 });
 
-  const [showSetup, setShowSetup] = useState(true);
+  const [displayMode, setDisplayMode] = useState<"image" | "card">("image");
   const [goAbout, setGoAbout] = useState(false);
 
   const navigate = useNavigate();
@@ -122,7 +123,7 @@ export default function FrontendDeveloperSection() {
               : "from-[#CBD5E1] via-[#3898FF] to-[#CCD6E2]"
           }`}
         >
-          Skilled in Java, JavaScript, React.js, FastAPI, and MongoDB, building scalable apps and AI research solutions.
+          Knowledge in Java, JavaScript, React.js, FastAPI, and MongoDB, with hands-on experience in Full-Stack Development.
         </motion.p>
 
         <motion.div
@@ -137,7 +138,7 @@ export default function FrontendDeveloperSection() {
               className={`relative group px-5 py-2.5 rounded-2xl text-sm font-medium backdrop-blur-xl border overflow-hidden transition-all duration-300 ${
                 isLight
                   ? "text-[#1E293B] bg-[#CCD6E2]/30 border-[#334155]/25 shadow-sm"
-                  : "text-[#CBD5E1] bg-[#1E293B]/60 border-[#CBD5E1]/15"
+                  : "text-[#CBD5E1] bg-[#0a0b0e]/85 border-white/12"
               }`}
             >
               <span
@@ -163,14 +164,15 @@ export default function FrontendDeveloperSection() {
             initial={{ opacity: 0, y: 30 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.75 }}
-            onClick={() => setShowSetup((s) => !s)}
+            onClick={() => setDisplayMode((mode) => (mode === "image" ? "card" : "image"))}
+            aria-pressed={displayMode === "card"}
             className={`inline-flex items-center gap-2 border px-6 py-3 text-xs tracking-[0.25em] uppercase font-semibold transition-all duration-200 rounded-full relative z-20 cursor-pointer ${
               isLight
                 ? "border-[#1E293B] text-[#1E293B] hover:bg-[#1E293B] hover:text-white"
                 : "border-[#3898FF]/80 text-[#3898FF] hover:bg-[#3898FF] hover:text-[#1E293B]"
             }`}
           >
-            {showSetup ? "Hide Card" : "Show Card"}
+            {displayMode === "image" ? "Show Card" : "Show Image"}
           </motion.button>
 
           <motion.button
@@ -190,32 +192,46 @@ export default function FrontendDeveloperSection() {
         </div>
       </div>
 
-      {/* 3D ID CARD HOLDER SECTION */}
-      <AnimatePresence>
-        {showSetup && (
-          <motion.div
-            initial={{ opacity: 0, y: -60, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 60, scale: 0.95 }}
-            transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-            className="w-full lg:w-[48%] h-[480px] md:h-[580px] mt-10 lg:mt-0 flex items-center justify-center relative z-10 pointer-events-auto"
-          >
-            <div
-              className={`absolute top-4 right-4 z-30 pointer-events-none flex items-center gap-2 px-3.5 py-1.5 rounded-full border backdrop-blur-md text-[10px] sm:text-[11px] font-mono tracking-widest uppercase animate-pulse ${
-                isLight
-                  ? "bg-[#1E293B]/90 border-[#334155] text-[#3898FF] shadow-[0_6px_20px_rgba(30,41,59,0.2)]"
-                  : "bg-[#1E293B]/80 border-[#CBD5E1]/20 text-[#3898FF] shadow-[0_0_20px_rgba(56,152,255,0.3)]"
-              }`}
+      {/* PORTRAIT SHOWCASE / 3D ID CARD HOLDER SECTION */}
+      <div className="w-full lg:w-[48%] h-[420px] sm:h-[480px] md:h-[580px] mt-10 lg:mt-0 flex items-center justify-center relative z-10 pointer-events-auto">
+        <AnimatePresence mode="wait">
+          {displayMode === "image" ? (
+            <motion.div
+              key="portrait-showcase"
+              initial={{ opacity: 0, y: 24, scale: 0.97 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -24, scale: 0.97 }}
+              transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+              className="w-full h-full flex items-center justify-center"
             >
-              <span className="w-2 h-2 rounded-full bg-[#3898FF] animate-ping" />
-              <span>✦ Drag ID Card</span>
-            </div>
-            <Suspense fallback={null}>
-              <BandCard />
-            </Suspense>
-          </motion.div>
-        )}
-      </AnimatePresence>
+              <HeroVisual ready={inView} exploreTarget="showcase" showDetails={false} />
+            </motion.div>
+          ) : (
+            <motion.div
+              key="id-card-showcase"
+              initial={{ opacity: 0, y: -40, scale: 0.95 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 40, scale: 0.95 }}
+              transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+              className="w-full h-full flex items-center justify-center relative"
+            >
+              <div
+                className={`absolute top-4 right-4 z-30 pointer-events-none flex items-center gap-2 px-3.5 py-1.5 rounded-full border backdrop-blur-md text-[10px] sm:text-[11px] font-mono tracking-widest uppercase animate-pulse ${
+                  isLight
+                    ? "bg-[#1E293B]/90 border-[#334155] text-[#3898FF] shadow-[0_6px_20px_rgba(30,41,59,0.2)]"
+                    : "bg-[#1E293B]/80 border-[#CBD5E1]/20 text-[#3898FF] shadow-[0_0_20px_rgba(56,152,255,0.3)]"
+                }`}
+              >
+                <span className="w-2 h-2 rounded-full bg-[#3898FF] animate-ping" />
+                <span>✦ Drag ID Card</span>
+              </div>
+              <Suspense fallback={null}>
+                <BandCard />
+              </Suspense>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
     </motion.section>
   );
 }
